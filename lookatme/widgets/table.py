@@ -128,14 +128,6 @@ class Table(urwid.Pile):
                     break
                 column_maxes[idx] = max(column_maxes[idx], len(cell.text))
         return column_maxes
-
-    def create_cells(self, body_rows, modifier=None):
-        """Create the rows for the body, optionally calling a modifier function
-        on each created cell Text. The modifier must accept an urwid.Text object
-        and must return an urwid.Text object.
-        """
-        res = []
-
         for row in body_rows:
             rend_row = []
             for idx, cell in enumerate(row):
