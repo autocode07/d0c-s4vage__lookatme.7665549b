@@ -130,7 +130,7 @@ class SlideRenderer(threading.Thread):
             indentation.
           * ``loop`` - the ``urwid.MainLoop`` instance being used by lookatme.
             This won't usually be used, but is available if needed.
-        
+    
         Main render functions (those defined in markdown_block.py) may have
         three types of return values:
 
@@ -156,8 +156,6 @@ class SlideRenderer(threading.Thread):
             #render_token = getattr(lam_md, f"render_{token['type']}", lambda *args: None)
             render_token = getattr(lam_md, f"render_{token['type']}")
             res = render_token(token, stack[-1], stack, self.loop)
-            if len(stack) > last_stack_len:
-                self._propagate_meta(last_stack, stack[-1])
             if res is None:
                 continue
             pile_add(last_stack, res)
