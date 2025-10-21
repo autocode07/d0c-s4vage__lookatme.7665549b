@@ -134,18 +134,29 @@ class Table(urwid.Pile):
         on each created cell Text. The modifier must accept an urwid.Text object
         and must return an urwid.Text object.
         """
-        res = []
-
+        rendered_rows = []
+    
         for row in body_rows:
-            rend_row = []
-            for idx, cell in enumerate(row):
-                if idx >= self.num_columns:
-                    break
-                rend_cell = render_text(text=cell)
-                rend_cell.align = self.table_aligns[idx] or "left"
+            rendered_row = []
+            for col_idx, cell_content in enumerate(row):
+                # Determine alignment for this column
+                align = 'left'  # default alignment
+                if self.table_aligns and col_idx < len(self.table_aligns):
+                    align = self.table_aligns[col_idx]
+            
+                # Render the cell content as markdown text
+                rendered_content = render_text(cell_content)
+            
+                # Create the cell widget with alignment
+                cell = urwid.Text(rendered_content, align=align)
+                cell.align = align  # Store align attribute for modifier access
+            
+                # Apply modifier if provided
                 if modifier is not None:
-                    rend_cell = modifier(rend_cell)
-                rend_row.append(rend_cell)
-            res.append(rend_row)
-
-        return res
+                    cell = modifier(cell)
+            
+                rendered_row.append(cell)
+        
+            rendered_rows.append(rendered_row)
+    
+        return rendered_rows
